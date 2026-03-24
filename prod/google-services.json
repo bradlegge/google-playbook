@@ -1,0 +1,50 @@
+{
+  "project_info": {
+    "project_number": "862437137558",
+    "firebase_url": "https://playbook-v2.firebaseio.com",
+    "project_id": "playbook-v2",
+    "storage_bucket": "playbook-v2.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:862437137558:android:76f344848581e008",
+        "android_client_info": {
+          "package_name": "com.google.android.apps.secrets"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "862437137558-rs3u6pqb99087bmces7qabfaagcbfa4u.apps.googleusercontent.com",
+          "client_type": 3
+        },
+        {
+          "client_id": "862437137558-bnsa2nm5l0ivm48ulgnvd2nu7mt5pj46.apps.googleusercontent.com",
+          "client_type": 3
+        },
+        {
+          "client_id": "862437137558-qde5jeif6t39halunpu6m1l5rjsvc6gi.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBB_pFA7gbjNXfaxsp1f8z5c9AhPbPf-ws"
+        }
+      ],
+      "services": {
+        "analytics_service": {
+          "status": 1
+        },
+        "appinvite_service": {
+          "status": 1,
+          "other_platform_oauth_client": []
+        },
+        "ads_service": {
+          "status": 2
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

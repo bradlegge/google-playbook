@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <issue id="GifUsage" severity="ignore" />
+    <issue id="InvalidPackage" severity="warning">
+        <ignore regexp=".*okio.*" />
+        <ignore regexp=".*retrofit.*" />
+    </issue>
+    <issue id="MissingTranslation" severity="warning" />
+    <issue id="StringFormatCount" severity="error" />
+    <issue id="UnusedResources" severity="ignore">
+        <ignore path="src/main/res/raw/licences.html" />
+    </issue>
+    <issue id="IconDensities" severity="ignore">
+        <ignore path="**/gif_error_dark.gif" />
+        <ignore path="**/gif_error_light.gif" />
+        <ignore path="**/gif_error_loop_dark.gif" />
+        <ignore path="**/gif_error_loop_light.gif" />
+        <ignore path="**/gif_offline_dark.gif" />
+        <ignore path="**/gif_offline_light.gif" />
+        <ignore path="**/gif_personalizing.gif" />
+        <ignore path="**/gif_saved.gif" />
+    </issue>
+    <issue id="IconLauncherFormat" severity="ignore" />
+</lint>

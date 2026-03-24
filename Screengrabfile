@@ -1,0 +1,11 @@
+app_package_name 'com.google.android.apps.secrets'
+use_tests_in_packages ['com.google.android.apps.secrets.screengrab']
+
+app_apk_path 'app/build/outputs/apk/app-staging-debug.apk'
+tests_apk_path 'app/build/outputs/apk/app-staging-debug-androidTest-unaligned.apk'
+test_instrumentation_runner 'com.google.android.apps.secrets.runner.RxAndroidJUnitRunner'
+
+locales ['en-US', 'de-DE', 'es-ES', 'fr-FR', 'in-ID', 'ja-JP', 'ko-KO', 'pt-BR', 'ru-RU', 'th-TH', 'tr-TR', 'vi-VI', 'zh-CN', 'zh-TW']
+
+# clear all previously generated screenshots in your local output directory before creating new ones
+clear_previous_screenshots true

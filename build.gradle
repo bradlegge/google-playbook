@@ -1,0 +1,181 @@
+apply plugin: 'com.android.application'
+apply from: '../config/quality/quality.gradle'
+
+android {
+    compileSdkVersion 26
+    buildToolsVersion '26.0.1'
+
+    defaultConfig {
+        applicationId 'com.google.android.apps.secrets'
+        minSdkVersion 21
+        targetSdkVersion 26
+        testInstrumentationRunner "${applicationId}.runner.RxAndroidJUnitRunner"
+        versionCode 2003000
+        // Major -> Millions, Minor -> Thousands, Bugfix -> Hundreds. E.g 1.3.72 == 1,003,072
+        versionName '2.3.0'
+
+        buildConfigField("String", "FEEDBACK_URL", "\"${gsFeedbackUrl}\"")
+        buildConfigField("String", "PLAY_CONSOLE_PACKAGE_NAME", "\"${gsPlayConsolePackageName}\"")
+    }
+
+    signingConfigs {
+        debug {
+            storeFile file("${gsDebugKeystoreLocation}")
+            keyAlias "${gsDebugKeyAlias}"
+            storePassword "${gsDebugStorePassword}"
+            keyPassword "${gsDebugKeyPassword}"
+        }
+    }
+
+    productFlavors {
+        staging {
+            buildConfigField("String", "GOOGLE_API_SERVER_CLIENT_ID",
+                    "\"${gsStagingGoogleApiServerClientId}\"")
+            buildConfigField("String", "SERVER_API_URL",
+                    "\"${gsStagingServerApiUrl}\"")
+        }
+
+        prod {
+            buildConfigField("String", "GOOGLE_API_SERVER_CLIENT_ID",
+                    "\"${gsProductionGoogleApiServerClientId}\"")
+            buildConfigField("String", "SERVER_API_URL",
+                    "\"${gsProductionServerApiUrl}\"")
+        }
+    }
+
+    variantFilter { variant ->
+        // Filter out the production debug variant so it is not used for testing and filter out
+        // the release staging variant so it is not used for release
+        def names = variant.flavors*.name
+
+        if (names.contains("prod") && variant.buildType.name == "debug") {
+            variant.ignore = true
+        } else if (names.contains("staging") && variant.buildType.name == "release") {
+            variant.ignore = true
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+
+        debug {
+            versionNameSuffix " Debug"
+            debuggable true
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    sourceSets {
+        def commonTestDir = 'src/commonTest/java'
+        test {
+            java.srcDir commonTestDir
+        }
+        androidTest {
+            java.srcDir commonTestDir
+        }
+    }
+
+    //Building optimizations
+    dexOptions {
+        javaMaxHeapSize "4g"
+    }
+}
+
+dependencies {
+    final PLAY_SERVICES_VERSION = '11.2.0'
+    final SUPPORT_LIBRARY_VERSION = '26.0.1'
+    final RETROFIT_VERSION = '2.3.0'
+    final OKHTTP_VERSION = '3.8.1'
+    final DAGGER_VERSION = '2.11'
+    final MOCKITO_VERSION = '2.7.10'
+    final HAMCREST_VERSION = '1.3'
+    final ESPRESSO_VERSION = '2.2.2'
+    final RUNNER_VERSION = '0.5'
+    final BUTTERKNIFE_VERSION = '8.8.1'
+
+    def daggerCompiler = "com.google.dagger:dagger-compiler:$DAGGER_VERSION"
+    def jUnit = "junit:junit:4.12"
+    def mockito = "org.mockito:mockito-core:$MOCKITO_VERSION"
+
+    // App Dependencies
+    compile "com.google.android.gms:play-services-auth:$PLAY_SERVICES_VERSION"
+    compile "com.google.firebase:firebase-core:$PLAY_SERVICES_VERSION"
+    compile "com.google.firebase:firebase-crash:$PLAY_SERVICES_VERSION"
+    compile "com.google.firebase:firebase-messaging:$PLAY_SERVICES_VERSION"
+
+    compile "com.android.support:support-v4:$SUPPORT_LIBRARY_VERSION"
+    compile "com.android.support:recyclerview-v7:$SUPPORT_LIBRARY_VERSION"
+    compile "com.android.support:cardview-v7:$SUPPORT_LIBRARY_VERSION"
+    compile "com.android.support:support-annotations:$SUPPORT_LIBRARY_VERSION"
+    compile "com.android.support:design:$SUPPORT_LIBRARY_VERSION"
+    compile "com.android.support:percent:$SUPPORT_LIBRARY_VERSION"
+    compile "com.android.support:customtabs:$SUPPORT_LIBRARY_VERSION"
+
+    compile "com.squareup.retrofit2:retrofit:$RETROFIT_VERSION"
+    compile "com.squareup.retrofit2:converter-gson:$RETROFIT_VERSION"
+    compile "com.squareup.retrofit2:adapter-rxjava:$RETROFIT_VERSION"
+    compile "com.squareup.okhttp3:okhttp:$OKHTTP_VERSION"
+    compile "com.squareup.okhttp3:logging-interceptor:$OKHTTP_VERSION"
+
+    compile 'io.reactivex:rxandroid:1.2.1'
+    compile 'io.reactivex:rxjava:1.3.0'
+    compile "com.jakewharton:butterknife:$BUTTERKNIFE_VERSION"
+    annotationProcessor "com.jakewharton:butterknife-compiler:$BUTTERKNIFE_VERSION"
+    compile 'com.jakewharton.timber:timber:4.5.1'
+    compile 'com.github.bumptech.glide:glide:3.8.0'
+    compile 'pl.droidsonroids.gif:android-gif-drawable:1.2.5'
+
+    compile  "com.google.dagger:dagger:$DAGGER_VERSION"
+    provided 'org.glassfish:javax.annotation:10.0-b28' //Required by Dagger2
+
+    // Instrumentation test dependencies
+    androidTestCompile jUnit
+    androidTestCompile mockito
+    androidTestCompile "org.mockito:mockito-android:$MOCKITO_VERSION"
+    androidTestCompile "com.android.support:support-annotations:$SUPPORT_LIBRARY_VERSION"
+    androidTestCompile("com.android.support.test.espresso:espresso-contrib:$ESPRESSO_VERSION") {
+        exclude group: 'com.android.support', module: 'appcompat'
+        exclude group: 'com.android.support', module: 'design'
+        exclude group: 'com.android.support', module: 'support-v4'
+        exclude group: 'com.android.support', module: 'recyclerview-v7'
+    }
+    androidTestCompile "com.android.support.test.espresso:espresso-core:$ESPRESSO_VERSION"
+    androidTestCompile "com.android.support.test.espresso:espresso-intents:$ESPRESSO_VERSION"
+    androidTestCompile "com.android.support.test:runner:$RUNNER_VERSION"
+    androidTestCompile "com.android.support.test:rules:$RUNNER_VERSION"
+    androidTestCompile 'tools.fastlane:screengrab:0.3.2'
+
+    // Unit tests dependencies
+    testCompile jUnit
+    testCompile mockito
+    testCompile "org.hamcrest:hamcrest-core:$HAMCREST_VERSION"
+    testCompile "org.hamcrest:hamcrest-library:$HAMCREST_VERSION"
+    testCompile "org.hamcrest:hamcrest-integration:$HAMCREST_VERSION"
+    testCompile 'org.robolectric:robolectric:3.3.2'
+
+    // APT dependencies
+    annotationProcessor daggerCompiler
+    testAnnotationProcessor daggerCompiler
+    androidTestAnnotationProcessor daggerCompiler
+}
+
+// REQUIRED: Google's new Maven repo is required for the latest
+// support library that is compatible with Android O
+repositories {
+    maven {
+        url 'https://maven.google.com'
+        // Alternative URL is 'https://dl.google.com/dl/android/maven2/'
+    }
+}
+
+// These needs to be applied after the dependencies
+apply plugin: 'com.google.gms.google-services'
+
+// Log out test results to console
+tasks.matching {it instanceof Test}.all {
+    testLogging.events = ["failed", "passed", "skipped"]
+}

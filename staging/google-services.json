@@ -1,0 +1,59 @@
+{
+  "project_info": {
+    "project_number": "218876725227",
+    "firebase_url": "https://secrets-api-staging.firebaseio.com",
+    "project_id": "secrets-api-staging",
+    "storage_bucket": "secrets-api-staging.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:218876725227:android:76f344848581e008",
+        "android_client_info": {
+          "package_name": "com.google.android.apps.secrets"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "218876725227-89e3j491jm5pofpfi7k3pj0eofhtg1oi.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.google.android.apps.secrets",
+            "certificate_hash": "fc4cdc8686a9d28fdb907b88348804ad01addd4f"
+          }
+        },
+        {
+          "client_id": "218876725227-ouhkta7uraqj14on8r23cjvd101vc7u6.apps.googleusercontent.com",
+          "client_type": 3
+        },
+        {
+          "client_id": "218876725227-3j59q5duiefcd03uqsteqcs25flrh2nt.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyACsbGaouKag0NVKZRcRwZEmwvgMllXcog"
+        }
+      ],
+      "services": {
+        "analytics_service": {
+          "status": 1
+        },
+        "appinvite_service": {
+          "status": 2,
+          "other_platform_oauth_client": [
+            {
+              "client_id": "218876725227-ouhkta7uraqj14on8r23cjvd101vc7u6.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        },
+        "ads_service": {
+          "status": 2
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
